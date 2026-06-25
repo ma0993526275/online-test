@@ -1,0 +1,1279 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>طلبات – تسوق بحرية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════ RESET & ROOT ═══════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --P:#6200EA;--PD:#4a00b8;--PL:#f0e8ff;--PLL:#f9f5ff;
+  --T:#00C9B1;--TL:#e0faf7;
+  --BG:#f6f7fb;--W:#fff;
+  --TXT:#0f0f1a;--MID:#5a5a72;--SOFT:#9898b0;
+  --RAD:20px;--RAD-S:14px;--RAD-XS:10px;
+  --SH:0 2px 16px rgba(0,0,0,.07);
+  --SHP:0 8px 32px rgba(98,0,234,.2);
+  --SHT:0 6px 24px rgba(0,201,177,.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--BG);color:var(--TXT);direction:rtl;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font-family:'Cairo',sans-serif;cursor:pointer;border:none;background:none}
+
+/* ═══════════ TOPBAR ═══════════ */
+.topbar{
+  background:linear-gradient(90deg,var(--PD),var(--P),#8b2fff);
+  color:#fff;font-size:12.5px;text-align:center;
+  padding:9px 16px;letter-spacing:.2px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.topbar strong{color:var(--T)}
+.topbar-close{
+  position:absolute;left:16px;
+  background:rgba(255,255,255,.2);border-radius:50%;
+  width:22px;height:22px;color:#fff;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ═══════════ NAVBAR ═══════════ */
+nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,.06);
+  padding:0 24px;height:66px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 1px 20px rgba(0,0,0,.06);
+}
+.logo{
+  font-size:26px;font-weight:900;color:var(--P);
+  letter-spacing:-1.5px;display:flex;align-items:center;gap:4px;
+  flex-shrink:0;
+}
+.logo-badge{
+  width:9px;height:9px;background:var(--T);
+  border-radius:50%;margin-bottom:18px;
+}
+.search-bar{
+  flex:1;max-width:500px;min-width:0;
+  display:flex;align-items:center;
+  background:var(--BG);border-radius:30px;
+  border:2px solid transparent;padding:0 6px 0 6px;
+  transition:border .25s,background .25s;
+}
+.search-bar:focus-within{border-color:var(--P);background:#fff;box-shadow:0 0 0 4px var(--PL)}
+.search-bar input{
+  flex:1;border:none;background:transparent;
+  font-family:'Cairo',sans-serif;font-size:14px;
+  outline:none;color:var(--TXT);padding:10px 12px;
+  min-width:0;
+}
+.search-bar input::placeholder{color:var(--SOFT)}
+.srch-btn{
+  background:var(--P);color:#fff;border-radius:22px;
+  padding:8px 18px;font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+  transition:background .2s;flex-shrink:0;
+}
+.srch-btn:hover{background:var(--PD)}
+.nav-right{display:flex;align-items:center;gap:6px;margin-right:auto;flex-shrink:0}
+.icon-btn{
+  display:flex;flex-direction:column;align-items:center;
+  gap:2px;padding:6px 10px;border-radius:12px;
+  font-size:10px;color:var(--MID);font-weight:600;
+  transition:background .2s,color .2s;cursor:pointer;position:relative;
+  white-space:nowrap;
+}
+.icon-btn:hover{background:var(--PL);color:var(--P)}
+.icon-btn svg{width:22px;height:22px;flex-shrink:0}
+.badge-dot{
+  position:absolute;top:4px;right:8px;
+  background:#ef4444;color:#fff;
+  width:17px;height:17px;border-radius:50%;
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;
+}
+.cart-nav{
+  background:var(--P);color:#fff !important;
+  border-radius:14px;padding:7px 16px;
+  flex-direction:row;gap:8px;font-size:13px;font-weight:700;
+  box-shadow:var(--SHP);
+}
+.cart-nav:hover{background:var(--PD) !important}
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2.5px;background:var(--TXT);border-radius:2px;transition:.3s}
+/* mobile menu */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.mob-menu.open{opacity:1;pointer-events:all}
+.mob-panel{
+  position:absolute;right:0;top:0;bottom:0;width:280px;
+  background:#fff;padding:24px 20px;
+  transform:translateX(100%);transition:transform .3s;
+  overflow-y:auto;
+}
+.mob-menu.open .mob-panel{transform:translateX(0)}
+.mob-close{font-size:24px;float:left;cursor:pointer;color:var(--MID)}
+.mob-logo{font-size:24px;font-weight:900;color:var(--P);margin-bottom:28px;display:block}
+.mob-link{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 4px;border-bottom:1px solid #f0f0f0;
+  font-size:15px;font-weight:600;color:var(--TXT);
+}
+.mob-link svg{width:20px;height:20px;color:var(--P)}
+
+/* ═══════════ HERO ═══════════ */
+.hero-wrap{
+  margin:16px 20px;position:relative;
+  border-radius:24px;overflow:hidden;
+  box-shadow:var(--SHP);
+}
+.hero-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.hero-slide{
+  min-width:100%;position:relative;
+  min-height:320px;display:flex;align-items:flex-end;
+  flex-shrink:0;
+}
+.hero-slide img.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.hero-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(10,0,40,.82) 0%,rgba(10,0,40,.45) 55%,transparent 100%);
+}
+.hero-body{
+  position:relative;z-index:2;
+  padding:36px 40px 44px;max-width:560px;
+}
+.h-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--T);color:#fff;
+  font-size:11px;font-weight:800;
+  padding:5px 14px;border-radius:20px;
+  margin-bottom:12px;letter-spacing:.4px;
+}
+.hero-body h1{
+  font-size:34px;font-weight:900;color:#fff;
+  line-height:1.18;margin-bottom:10px;
+}
+.hero-body p{font-size:15px;color:rgba(255,255,255,.78);margin-bottom:22px}
+.h-btns{display:flex;gap:10px;flex-wrap:wrap}
+.h-cta{
+  background:#fff;color:var(--P);
+  font-weight:800;font-size:14px;
+  padding:12px 28px;border-radius:30px;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.h-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.h-sec{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(6px);color:#fff;
+  font-weight:700;font-size:14px;
+  padding:12px 22px;border-radius:30px;
+  border:1px solid rgba(255,255,255,.3);
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background .2s;
+}
+.h-sec:hover{background:rgba(255,255,255,.25)}
+/* nav arrows */
+.sl-arr{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.25);color:#fff;
+  width:42px;height:42px;border-radius:50%;
+  font-size:20px;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;cursor:pointer;
+}
+.sl-arr:hover{background:rgba(255,255,255,.32)}
+.sl-prev{right:14px}.sl-next{left:14px}
+.sl-dots{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;z-index:5;
+}
+.sdot{
+  width:7px;height:7px;border-radius:4px;
+  background:rgba(255,255,255,.4);cursor:pointer;
+  transition:all .3s;border:none;padding:0;
+}
+.sdot.on{width:22px;background:#fff}
+
+/* ═══════════ PROMO BANNERS ═══════════ */
+.promos{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:14px;margin:14px 20px;
+}
+.promo{
+  border-radius:var(--RAD);overflow:hidden;position:relative;
+  min-height:135px;display:flex;align-items:center;
+  box-shadow:var(--SH);cursor:pointer;
+  transition:transform .2s;
+}
+.promo:hover{transform:translateY(-3px)}
+.promo img.pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poverlay{position:absolute;inset:0}
+.pinner{position:relative;z-index:2;padding:20px 22px}
+.pinner .ptag{font-size:10px;font-weight:800;letter-spacing:.5px;margin-bottom:5px;display:block}
+.pinner h3{font-size:17px;font-weight:900;line-height:1.25;margin-bottom:4px}
+.pinner p{font-size:12px;opacity:.8;margin-bottom:10px}
+.plink{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:800;
+  padding:6px 14px;border-radius:20px;
+}
+/* dark promo */
+.promo-dark .poverlay{background:linear-gradient(90deg,rgba(5,0,20,.88) 0%,rgba(5,0,20,.4) 100%)}
+.promo-dark .ptag{color:var(--T)}
+.promo-dark h3,.promo-dark p{color:#fff}
+.promo-dark .plink{background:var(--T);color:#fff}
+/* teal promo */
+.promo-teal .poverlay{background:linear-gradient(90deg,rgba(0,80,70,.88) 0%,rgba(0,80,70,.35) 100%)}
+.promo-teal .ptag{color:#7fffee}
+.promo-teal h3,.promo-teal p{color:#fff}
+.promo-teal .plink{background:#fff;color:#005046}
+
+/* ═══════════ SECTION HEADER ═══════════ */
+.sh{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;margin:32px 0 16px;
+}
+.sh-title{font-size:20px;font-weight:900}
+.sh-title em{font-style:normal;color:var(--P)}
+.sh-more{
+  font-size:13px;color:var(--P);font-weight:700;
+  display:flex;align-items:center;gap:4px;
+  padding:7px 14px;border-radius:20px;background:var(--PL);
+  transition:background .2s;
+}
+.sh-more:hover{background:var(--P);color:#fff}
+
+/* ═══════════ CATEGORIES ═══════════ */
+.cats{
+  display:flex;gap:10px;overflow-x:auto;
+  padding:0 20px 8px;scrollbar-width:none;
+}
+.cats::-webkit-scrollbar{display:none}
+.cat{
+  flex-shrink:0;display:flex;flex-direction:column;
+  align-items:center;gap:7px;cursor:pointer;
+  transition:transform .2s;
+}
+.cat:hover{transform:translateY(-4px)}
+.cat-img{
+  width:76px;height:76px;border-radius:18px;
+  overflow:hidden;border:2.5px solid transparent;
+  box-shadow:var(--SH);transition:border-color .2s,box-shadow .2s;
+  background:var(--PL);
+}
+.cat.active .cat-img,.cat:hover .cat-img{
+  border-color:var(--P);box-shadow:var(--SHP);
+}
+.cat span{
+  font-size:11.5px;font-weight:700;color:var(--MID);
+  white-space:nowrap;transition:color .2s;
+}
+.cat:hover span,.cat.active span{color:var(--P)}
+
+/* ═══════════ PRODUCT GRID ═══════════ */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;padding:0 20px;
+}
+.pcard{
+  background:var(--W);border-radius:var(--RAD);
+  overflow:hidden;box-shadow:var(--SH);
+  display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.pcard-img{
+  position:relative;overflow:hidden;
+  height:200px;background:#f0ecff;flex-shrink:0;
+}
+.pcard-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s;
+}
+.pcard:hover .pcard-img img{transform:scale(1.07)}
+.pbadge{
+  position:absolute;top:10px;right:10px;z-index:2;
+  font-size:10.5px;font-weight:800;
+  padding:4px 10px;border-radius:10px;
+}
+.pbadge.sale{background:#ef4444;color:#fff}
+.pbadge.new{background:var(--T);color:#fff}
+.pbadge.hot{background:#f97316;color:#fff}
+.pbadge.flash{background:var(--P);color:#fff}
+.pfav{
+  position:absolute;top:10px;left:10px;z-index:2;
+  background:#fff;border-radius:50%;
+  width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+  transition:transform .2s;
+}
+.pfav:hover{transform:scale(1.15)}
+.pfav svg{width:17px;height:17px}
+.pcard-body{padding:13px;flex:1;display:flex;flex-direction:column}
+.pcard-store{
+  font-size:11px;color:var(--SOFT);margin-bottom:4px;
+  display:flex;align-items:center;gap:4px;font-weight:600;
+}
+.pcard-name{font-size:13.5px;font-weight:700;line-height:1.4;flex:1;margin-bottom:8px}
+.pcard-footer{display:flex;align-items:center;justify-content:space-between}
+.pcard-price-wrap{}
+.pcard-old{font-size:11px;color:var(--SOFT);text-decoration:line-through}
+.pcard-price{font-size:18px;font-weight:900;color:var(--P);line-height:1}
+.pcard-rating{
+  display:flex;align-items:center;gap:3px;
+  font-size:11.5px;font-weight:700;color:#f59e0b;
+}
+.pcard-rating span{color:var(--MID)}
+.pcard-btn{
+  margin:10px 13px 13px;
+  background:var(--P);color:#fff;
+  border-radius:12px;padding:10px;
+  font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .2s,transform .15s;
+}
+.pcard-btn:hover{background:var(--PD);transform:scale(.98)}
+
+/* ═══════════ COLLECTIONS ═══════════ */
+.cols-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr 0.9fr;
+  grid-template-rows:auto auto;
+  gap:14px;padding:0 20px;
+}
+.col-card{
+  border-radius:var(--RAD);overflow:hidden;
+  position:relative;cursor:pointer;
+  box-shadow:var(--SH);transition:transform .22s;
+}
+.col-card:hover{transform:translateY(-4px)}
+.col-card img{width:100%;height:100%;object-fit:cover;display:block}
+.col-card:first-child{grid-row:1/3;min-height:300px}
+.col-card:not(:first-child){min-height:140px}
+.col-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%);
+}
+.col-lbl{
+  position:absolute;bottom:0;right:0;left:0;
+  padding:16px;z-index:2;
+}
+.col-lbl h4{color:#fff;font-size:15px;font-weight:900;margin-bottom:2px}
+.col-lbl span{
+  background:var(--T);color:#fff;
+  font-size:10px;font-weight:800;
+  padding:3px 10px;border-radius:10px;display:inline-block;
+}
+
+/* ═══════════ FLASH OFFERS BANNER ═══════════ */
+.flash-banner{
+  margin:32px 20px;
+  background:linear-gradient(135deg,#1a0040 0%,var(--P) 50%,#8b2fff 100%);
+  border-radius:var(--RAD);padding:28px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:var(--SHP);position:relative;overflow:hidden;
+  flex-wrap:wrap;gap:20px;
+}
+.flash-banner::before{
+  content:'⚡';position:absolute;
+  font-size:140px;left:-10px;top:-20px;
+  opacity:.07;line-height:1;
+}
+.flash-left{color:#fff;position:relative;z-index:1}
+.flash-left h2{font-size:22px;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.flash-left p{font-size:13px;opacity:.78}
+.timer{display:flex;gap:10px;align-items:center;position:relative;z-index:1}
+.tbox{
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:10px 16px;
+  text-align:center;color:#fff;min-width:62px;
+}
+.tbox .tn{font-size:26px;font-weight:900;line-height:1}
+.tbox .tl{font-size:10px;opacity:.7;margin-top:2px;font-weight:600}
+.tcol{font-size:22px;color:rgba(255,255,255,.5);font-weight:900;margin-top:-6px}
+
+/* ═══════════ STORES ═══════════ */
+.stores-scroll{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:0 20px 8px;scrollbar-width:none;
+}
+.stores-scroll::-webkit-scrollbar{display:none}
+.store-card{
+  flex-shrink:0;width:190px;background:var(--W);
+  border-radius:var(--RAD);overflow:hidden;
+  box-shadow:var(--SH);cursor:pointer;
+  transition:transform .22s,box-shadow .22s;
+}
+.store-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.store-cover{height:120px;position:relative;overflow:hidden;background:#f0ecff}
+.store-cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.store-card:hover .store-cover img{transform:scale(1.08)}
+.store-logo-wrap{
+  position:absolute;bottom:-18px;right:14px;
+  width:40px;height:40px;border-radius:11px;
+  border:2.5px solid #fff;overflow:hidden;
+  background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;
+}
+.store-body{padding:22px 14px 14px}
+.store-name{font-size:14px;font-weight:800;margin-bottom:3px}
+.store-cat{font-size:11px;color:var(--SOFT);margin-bottom:8px}
+.store-meta{display:flex;gap:10px;font-size:11px;color:var(--MID);font-weight:600;margin-bottom:10px}
+.store-meta span{display:flex;align-items:center;gap:3px}
+.store-btn{
+  display:block;text-align:center;
+  background:var(--PL);color:var(--P);
+  font-size:12px;font-weight:800;
+  padding:8px;border-radius:10px;
+  transition:background .2s,color .2s;
+}
+.store-btn:hover{background:var(--P);color:#fff}
+
+/* ═══════════ WHY US ═══════════ */
+.why-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;padding:0 20px;margin-top:16px;
+}
+.why-card{
+  background:var(--W);border-radius:var(--RAD);
+  padding:26px 18px;text-align:center;
+  box-shadow:var(--SH);
+  transition:transform .2s,box-shadow .2s;
+}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(98,0,234,.13)}
+.why-ico{
+  width:58px;height:58px;border-radius:18px;
+  background:var(--PL);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;
+  transition:background .2s,transform .2s;
+}
+.why-card:hover .why-ico{background:var(--P);transform:rotate(-5deg) scale(1.05)}
+.why-ico svg{width:26px;height:26px;transition:stroke .2s}
+.why-card:hover .why-ico svg{stroke:#fff}
+.why-card h3{font-size:14.5px;font-weight:800;margin-bottom:6px}
+.why-card p{font-size:12px;color:var(--SOFT);line-height:1.65}
+
+/* ═══════════ REVIEWS ═══════════ */
+.rev-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;padding:0 20px;margin-top:16px;
+}
+.rev-card{
+  background:var(--W);border-radius:var(--RAD);
+  padding:20px;box-shadow:var(--SH);
+}
+.rev-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.rev-av{
+  width:46px;height:46px;border-radius:50%;
+  overflow:hidden;flex-shrink:0;
+  border:2.5px solid var(--PL);
+}
+.rev-av img{width:100%;height:100%;object-fit:cover}
+.rev-name{font-weight:800;font-size:14px;margin-bottom:2px}
+.rev-date{font-size:11px;color:var(--SOFT)}
+.stars{display:flex;gap:2px;margin-bottom:8px}
+.stars svg{width:14px;height:14px;fill:#f59e0b}
+.rev-text{font-size:13px;color:var(--MID);line-height:1.65}
+.rev-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--TL);color:var(--TD);
+  font-size:10px;font-weight:800;
+  padding:3px 10px;border-radius:20px;margin-top:10px;
+}
+
+/* ═══════════ APP SECTION ═══════════ */
+.app-sec{
+  margin:32px 20px;border-radius:24px;
+  background:linear-gradient(135deg,#06001c 0%,#1a004f 60%,#2d0080 100%);
+  padding:44px 44px;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:40px;
+  box-shadow:var(--SHP);overflow:hidden;position:relative;
+}
+.app-sec::after{
+  content:'';position:absolute;
+  right:-100px;top:-100px;
+  width:350px;height:350px;border-radius:50%;
+  background:radial-gradient(circle,rgba(98,0,234,.4) 0%,transparent 70%);
+}
+.app-text{position:relative;z-index:1}
+.app-text .atag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,201,177,.15);border:1px solid rgba(0,201,177,.3);
+  color:var(--T);font-size:11px;font-weight:800;
+  padding:5px 14px;border-radius:20px;margin-bottom:14px;
+}
+.app-text h2{font-size:28px;font-weight:900;color:#fff;margin-bottom:8px;line-height:1.2}
+.app-text p{font-size:14px;color:rgba(255,255,255,.62);margin-bottom:24px;line-height:1.7}
+.app-badges{display:flex;gap:10px;flex-wrap:wrap}
+.abadge{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff;border-radius:14px;padding:10px 18px;
+  backdrop-filter:blur(6px);
+  transition:background .2s;cursor:pointer;
+}
+.abadge:hover{background:rgba(255,255,255,.16)}
+.abadge svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+.abadge-text{display:flex;flex-direction:column}
+.abadge-text small{font-size:10px;opacity:.65}
+.abadge-text strong{font-size:14px;font-weight:800}
+.app-phones{
+  position:relative;z-index:1;
+  display:flex;align-items:flex-end;gap:-20px;
+}
+.app-phone{
+  width:130px;height:240px;border-radius:22px;
+  overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);
+  border:3px solid rgba(255,255,255,.1);flex-shrink:0;
+}
+.app-phone:first-child{transform:rotate(-6deg) translateY(20px)}
+.app-phone:last-child{transform:rotate(4deg) translateY(10px);margin-right:-30px}
+.app-phone img{width:100%;height:100%;object-fit:cover}
+
+/* ═══════════ NEWSLETTER ═══════════ */
+.nl{
+  margin:0 20px 32px;border-radius:var(--RAD);
+  background:var(--W);padding:36px 32px;
+  text-align:center;box-shadow:var(--SH);
+}
+.nl-icon{
+  width:52px;height:52px;background:var(--PL);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+}
+.nl-icon svg{width:26px;height:26px}
+.nl h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.nl p{font-size:13.5px;color:var(--MID);margin-bottom:22px}
+.nl-form{
+  display:flex;justify-content:center;gap:10px;
+  max-width:420px;margin:0 auto;flex-wrap:wrap;
+}
+.nl-form input{
+  flex:1;min-width:200px;border:2px solid #e8e8f0;border-radius:12px;
+  padding:12px 18px;font-family:'Cairo',sans-serif;font-size:14px;
+  outline:none;transition:border .2s;direction:rtl;
+}
+.nl-form input:focus{border-color:var(--P)}
+.nl-btn{
+  background:var(--P);color:#fff;border-radius:12px;
+  padding:12px 24px;font-size:14px;font-weight:800;
+  white-space:nowrap;transition:background .2s,transform .15s;
+}
+.nl-btn:hover{background:var(--PD);transform:translateY(-1px)}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{
+  background:#07010f;color:rgba(255,255,255,.55);
+  padding:52px 24px 24px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:36px;margin-bottom:44px;
+}
+.fbrand .logo{color:#fff;font-size:26px;margin-bottom:16px}
+.fbrand p{font-size:13px;line-height:1.8;max-width:230px;margin-bottom:18px}
+.social-row{display:flex;gap:8px}
+.soc-btn{
+  width:38px;height:38px;border-radius:11px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,border-color .2s;cursor:pointer;
+}
+.soc-btn:hover{background:var(--P);border-color:var(--P)}
+.soc-btn svg{width:18px;height:18px;fill:rgba(255,255,255,.7)}
+.fcol h4{font-size:14px;font-weight:800;color:#fff;margin-bottom:16px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fcol a{font-size:13px;transition:color .15s;display:flex;align-items:center;gap:6px}
+.fcol a:hover{color:#fff}
+.footer-hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin-bottom:20px}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;font-size:12px;flex-wrap:wrap;gap:12px;
+}
+.pay-row{display:flex;gap:7px;align-items:center}
+.pay-chip{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  border-radius:7px;padding:5px 10px;font-size:11px;
+  font-weight:800;color:rgba(255,255,255,.7);
+  display:flex;align-items:center;gap:4px;
+}
+
+/* ═══════════ TOAST ═══════════ */
+#toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(90px);
+  background:#111;color:#fff;
+  padding:13px 26px;border-radius:30px;
+  font-size:14px;font-weight:700;
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  z-index:1000;opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;display:flex;align-items:center;gap:9px;
+  white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══════════ SCROLL TO TOP ═══════════ */
+#scrollTop{
+  position:fixed;bottom:28px;right:20px;z-index:200;
+  background:var(--P);color:#fff;
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--SHP);cursor:pointer;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;
+  transform:translateY(10px);
+}
+#scrollTop.show{opacity:1;pointer-events:all;transform:translateY(0)}
+#scrollTop svg{width:20px;height:20px}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1024px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 14px;gap:8px}
+  .nav-right .icon-btn:not(.cart-nav){display:none}
+  .hamburger{display:flex}
+  .hero-slide{min-height:240px}
+  .hero-body{padding:24px 22px 36px;max-width:100%}
+  .hero-body h1{font-size:22px}
+  .promos{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .cols-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .cols-grid .col-card:first-child{grid-column:1/3;min-height:170px}
+  .rev-grid{grid-template-columns:1fr}
+  .app-sec{grid-template-columns:1fr;padding:28px 24px;text-align:center}
+  .app-badges{justify-content:center}
+  .app-phones{justify-content:center}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media(max-width:500px){
+  .hero-body h1{font-size:18px}
+  .h-btns{flex-direction:column;align-items:flex-start}
+  .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .pcard-img{height:160px}
+  .sh-title{font-size:17px}
+  .timer{gap:6px}
+  .tbox .tn{font-size:20px}
+  .tbox{padding:8px 12px;min-width:52px}
+  .flash-banner{padding:20px;flex-direction:column;align-items:flex-start}
+  .app-phone{width:100px;height:190px}
+  .nl{padding:24px 16px}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .cats .cat-img{width:64px;height:64px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+  <span>🎉</span> عروض حصرية اليوم — وفّر حتى <strong>50%</strong> + شحن مجاني على الطلبات فوق 99 ر.س
+  <button class="topbar-close" onclick="document.getElementById('topbar').remove()">✕</button>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="#">طلبات<div class="logo-badge"></div></a>
+
+  <div class="search-bar">
+    <svg width="17" height="17" style="flex-shrink:0;margin:0 4px;color:var(--SOFT)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+    <input type="text" placeholder="ابحث عن منتجات، متاجر، عروض ..."/>
+    <button class="srch-btn">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      بحث
+    </button>
+  </div>
+
+  <div class="nav-right">
+    <button class="icon-btn" onclick="toast('❤️ قائمة المفضلة فارغة')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      المفضلة
+    </button>
+    <button class="icon-btn" onclick="toast('👤 سجّل دخولك للمتابعة')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      حسابي
+    </button>
+    <button class="icon-btn cart-nav" onclick="showCart()">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      العربة
+      <span class="badge-dot" id="cartBadge">0</span>
+    </button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu" onclick="closeMob(event)">
+  <div class="mob-panel">
+    <button class="mob-close" onclick="toggleMenu()">✕</button>
+    <a class="mob-logo" href="#">طلبات</a>
+    <a class="mob-link" href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> الرئيسية</a>
+    <a class="mob-link" href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> المفضلة</a>
+    <a class="mob-link" href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> حسابي</a>
+    <a class="mob-link" href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> العربة</a>
+    <a class="mob-link" href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg> البحث</a>
+    <a class="mob-link" href="#"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.88a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16a2 2 0 0 1 .27.92z"/></svg> تواصل معنا</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-track" id="heroTrack">
+
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400&q=85&fit=crop" alt="تسوق إلكتروني"/>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="h-tag">✨ عروض حصرية اليوم</div>
+        <h1>إسكتشف أفضل<br/>العروض الآن</h1>
+        <p>طلبات من البيت وانت مرتاح — شحن سريع لباب بيتك خلال 24 ساعة</p>
+        <div class="h-btns">
+          <a href="#products" class="h-cta">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            تسوق الآن
+          </a>
+          <a href="#stores" class="h-sec">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+            استعرض المتاجر
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=85&fit=crop" alt="أزياء"/>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="h-tag">👗 تجديد الإطلالة</div>
+        <h1>أسلوبك الجديد<br/>بانتظارك هنا</h1>
+        <p>أحدث الكولكشنات العالمية بأسعار لا تُصدق — اكتشفيها الآن</p>
+        <div class="h-btns">
+          <a href="#products" class="h-cta">اكتشفي الآن</a>
+          <a href="#cols" class="h-sec">الكولكشنات</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=1400&q=85&fit=crop" alt="رياضة"/>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="h-tag">👟 رياضة وأحذية</div>
+        <h1>انطلق بثقة<br/>في كل خطوة</h1>
+        <p>Nike · Adidas · New Balance — خصومات تصل 40% على أكبر الماركات</p>
+        <div class="h-btns">
+          <a href="#products" class="h-cta">تسوق الرياضة</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1400&q=85&fit=crop" alt="إلكترونيات"/>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="h-tag">📱 عالم الإلكترونيات</div>
+        <h1>أحدث التقنية<br/>بأفضل الأسعار</h1>
+        <p>هواتف · لابتوبات · سماعات — الكل تحت سقف واحد</p>
+        <div class="h-btns">
+          <a href="#products" class="h-cta">اكتشف الآن</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1400&q=85&fit=crop" alt="ديكور"/>
+      <div class="hero-grad"></div>
+      <div class="hero-body">
+        <div class="h-tag">🏠 ديكور وأثاث</div>
+        <h1>حوّل بيتك<br/>إلى مساحة حلم</h1>
+        <p>أفضل قطع الديكور والأثاث — توصيل آمن لكل مكان</p>
+        <div class="h-btns">
+          <a href="#products" class="h-cta">تسوق الآن</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button class="sl-arr sl-prev" onclick="hSlide(-1)">&#8250;</button>
+  <button class="sl-arr sl-next" onclick="hSlide(1)">&#8249;</button>
+  <div class="sl-dots" id="slDots"></div>
+</div>
+
+<!-- PROMOS -->
+<div class="promos">
+  <div class="promo promo-dark">
+    <img class="pbg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="Nike"/>
+    <div class="poverlay"></div>
+    <div class="pinner">
+      <span class="ptag">👟 عرض محدود</span>
+      <h3>انطلق بثقة<br/>مع Nike</h3>
+      <p>خصومات حتى 40% على أحذية Nike</p>
+      <a href="#" class="plink">اكتشف المزيد ←</a>
+    </div>
+  </div>
+  <div class="promo promo-teal">
+    <img class="pbg" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80" alt="ساعات"/>
+    <div class="poverlay"></div>
+    <div class="pinner">
+      <span class="ptag">⌚ ساعات ذكية</span>
+      <h3>تقنية على<br/>معصمك</h3>
+      <p>خصم 30% على أفضل الماركات</p>
+      <a href="#" class="plink">تسوق الآن ←</a>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="sh">
+  <h2 class="sh-title">تسوّق حسب <em>التصنيف</em></h2>
+  <a href="#" class="sh-more">عرض الكل ←</a>
+</div>
+<div class="cats" id="catsRow"></div>
+
+<!-- PRODUCTS 1 -->
+<div class="sh" id="products">
+  <h2 class="sh-title">منتجات <em>مميزة</em></h2>
+  <a href="#" class="sh-more">عرض الكل ←</a>
+</div>
+<div class="pgrid" id="grid1"></div>
+
+<!-- COLLECTIONS -->
+<div class="sh" id="cols">
+  <h2 class="sh-title">كولكشن <em>موسم الصيف</em></h2>
+</div>
+<div class="cols-grid" id="colsGrid"></div>
+
+<!-- FLASH BANNER -->
+<div class="flash-banner">
+  <div class="flash-left">
+    <h2>⚡ عروض الفلاش</h2>
+    <p>أسعار لا تُصدق — لفترة محدودة جداً، لا تفوّتها!</p>
+  </div>
+  <div class="timer">
+    <div class="tbox"><div class="tn" id="th">05</div><div class="tl">ساعة</div></div>
+    <div class="tcol">:</div>
+    <div class="tbox"><div class="tn" id="tm">23</div><div class="tl">دقيقة</div></div>
+    <div class="tcol">:</div>
+    <div class="tbox"><div class="tn" id="ts">47</div><div class="tl">ثانية</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS 2 (flash) -->
+<div class="pgrid" style="padding:0 20px" id="grid2"></div>
+
+<!-- STORES -->
+<div class="sh" id="stores">
+  <h2 class="sh-title">أكتشف <em>أفضل</em> اختياراتنا</h2>
+  <a href="#" class="sh-more">كل المتاجر ←</a>
+</div>
+<div class="stores-scroll" id="storesRow"></div>
+
+<!-- WHY US -->
+<div class="sh">
+  <h2 class="sh-title">لماذا <em>طلبات</em> ؟</h2>
+</div>
+<div class="why-grid">
+  <div class="why-card">
+    <div class="why-ico">
+      <svg fill="none" stroke="var(--P)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <h3>بيئة آمنة 100%</h3>
+    <p>نحمي بياناتك ومعاملاتك المالية بأعلى معايير التشفير العالمية</p>
+  </div>
+  <div class="why-card">
+    <div class="why-ico">
+      <svg fill="none" stroke="var(--P)" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <h3>توصيل فائق السرعة</h3>
+    <p>نوصل طلبك في 24 ساعة مع تتبع مباشر لحظة بلحظة حتى بابك</p>
+  </div>
+  <div class="why-card">
+    <div class="why-ico">
+      <svg fill="none" stroke="var(--P)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <h3>دعم متخصص 24/7</h3>
+    <p>فريقنا جاهز دائماً لحل أي مشكلة والإجابة على كل استفساراتك</p>
+  </div>
+  <div class="why-card">
+    <div class="why-ico">
+      <svg fill="none" stroke="var(--P)" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    </div>
+    <h3>دفع مرن وآمن</h3>
+    <p>ادفع بالطريقة التي تناسبك: بطاقة، محفظة، أو عند الاستلام</p>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="sh">
+  <h2 class="sh-title">آراء <em>عملائنا</em></h2>
+</div>
+<div class="rev-grid" id="revGrid"></div>
+
+<!-- APP -->
+<div class="app-sec">
+  <div class="app-text">
+    <div class="atag">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      حمّل التطبيق
+    </div>
+    <h2>تجربة تسوق أسهل<br/>في جيبك دائماً</h2>
+    <p>احصل على إشعارات العروض الحصرية، تتبع طلباتك، وتسوّق بضغطة واحدة من أي مكان</p>
+    <div class="app-badges">
+      <a href="#" class="abadge">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="abadge-text"><small>حمّل من</small><strong>App Store</strong></div>
+      </a>
+      <a href="#" class="abadge">
+        <svg viewBox="0 0 24 24"><path d="M3.18 23.76c.3.17.64.24.99.2l12.7-12.71-3.6-3.6L3.18 23.76zM20.84 10.6l-2.87-1.65-4.02 4.02 4.02 4.02 2.9-1.67a1.83 1.83 0 0 0 0-3.17l-.03-.55zM2 2.45v19.1L13.6 12 2 2.45zm1.18-.69 10.1 5.82L9.67 11.2 3.18 1.76a1.2 1.2 0 0 0-.99.19l-.01-.19z"/></svg>
+        <div class="abadge-text"><small>حمّل من</small><strong>Google Play</strong></div>
+      </a>
+    </div>
+  </div>
+  <div class="app-phones">
+    <div class="app-phone"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&q=80" alt="app"/></div>
+    <div class="app-phone"><img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&q=80" alt="app"/></div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="nl">
+  <div class="nl-icon">
+    <svg fill="none" stroke="var(--P)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+  </div>
+  <h3>اشترك في نشرتنا البريدية</h3>
+  <p>احصل على أحدث العروض والخصومات الحصرية مباشرة على بريدك</p>
+  <div class="nl-form">
+    <input type="email" placeholder="بريدك الإلكتروني ..."/>
+    <button class="nl-btn" onclick="subscribeNL(this)">اشترك الآن</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="fbrand">
+      <div class="logo" style="color:#fff;margin-bottom:14px">طلبات<div class="logo-badge"></div></div>
+      <p>منصة التسوق الإلكتروني الأولى — نجمع لك أفضل المتاجر والماركات في مكان واحد مع توصيل سريع وأمان تام في كل طلب.</p>
+      <div class="social-row">
+        <a class="soc-btn" href="#">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a class="soc-btn" href="#">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="rgba(255,255,255,.7)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a class="soc-btn" href="#">
+          <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <a class="soc-btn" href="#">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="rgba(255,255,255,.9)"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#">🏠 الرئيسية</a></li>
+        <li><a href="#">🔥 العروض والخصومات</a></li>
+        <li><a href="#">⭐ الأكثر مبيعاً</a></li>
+        <li><a href="#">🆕 وصل حديثاً</a></li>
+        <li><a href="#">📦 تتبع طلبك</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>خدمة العملاء</h4>
+      <ul>
+        <li><a href="#">📞 تواصل معنا</a></li>
+        <li><a href="#">❓ الأسئلة الشائعة</a></li>
+        <li><a href="#">↩️ سياسة الإرجاع</a></li>
+        <li><a href="#">🚚 الشحن والتوصيل</a></li>
+        <li><a href="#">💬 الدعم الفوري</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>للتجار</h4>
+      <ul>
+        <li><a href="#">🏪 افتح متجرك</a></li>
+        <li><a href="#">📋 الشروط والأحكام</a></li>
+        <li><a href="#">🔒 سياسة الخصوصية</a></li>
+        <li><a href="#">📊 لوحة التحكم</a></li>
+        <li><a href="#">📣 أعلن معنا</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-hr"/>
+  <div class="footer-bottom">
+    <span>© 2024 طلبات — جميع الحقوق محفوظة</span>
+    <div class="pay-row">
+      <span class="pay-chip">💳 VISA</span>
+      <span class="pay-chip">🟡 Mada</span>
+      <span class="pay-chip">📱 STC Pay</span>
+      <span class="pay-chip"> Apple Pay</span>
+      <span class="pay-chip">💵 الدفع عند الاستلام</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- TOAST -->
+<div id="toastEl"></div>
+
+<script>
+/* ───────────────────────── DATA ───────────────────────── */
+const CATS=[
+  {n:'إلكترونيات',img:'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=200&q=75'},
+  {n:'أزياء',     img:'https://images.unsplash.com/photo-1445205170230-053b83016050?w=200&q=75'},
+  {n:'أحذية',     img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=75'},
+  {n:'مجوهرات',   img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=75'},
+  {n:'رياضة',     img:'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=200&q=75'},
+  {n:'منزل',      img:'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=200&q=75'},
+  {n:'جمال',      img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=200&q=75'},
+  {n:'ألعاب',     img:'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=200&q=75'},
+  {n:'سيارات',    img:'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=200&q=75'},
+];
+
+const P1=[
+  {n:'سماعات Sony WH-1000XM5',s:'Sony Store',img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80',p:'699',o:'899',b:'خصم 22%',bt:'sale',r:'4.8',rv:'1.2k'},
+  {n:'حذاء Nike Air Max 270',s:'Nike Official',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80',p:'449',o:'599',b:'الأكثر مبيعاً',bt:'hot',r:'4.9',rv:'3.5k'},
+  {n:'ساعة Samsung Galaxy Watch 6',s:'Samsung KSA',img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80',p:'1199',o:'1499',b:'جديد',bt:'new',r:'4.7',rv:'890'},
+  {n:'حقيبة جلدية فاخرة',s:'Luxury Bags',img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80',p:'299',o:'',b:'',bt:'',r:'4.6',rv:'450'},
+];
+
+const P2=[
+  {n:'iPhone 15 Pro Max 256GB',s:'Apple Store',img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80',p:'4999',o:'5499',b:'⚡ فلاش',bt:'flash',r:'5.0',rv:'5k+'},
+  {n:'عطر Dior Sauvage 100ml',s:'Dior Arabia',img:'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&q=80',p:'329',o:'449',b:'⚡ فلاش',bt:'flash',r:'4.9',rv:'2.1k'},
+  {n:'MacBook Air M3 256GB',s:'Apple Store',img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80',p:'5299',o:'5999',b:'⚡ فلاش',bt:'flash',r:'4.9',rv:'780'},
+  {n:'كاميرا Canon EOS R50',s:'Canon KSA',img:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80',p:'2199',o:'2799',b:'⚡ فلاش',bt:'flash',r:'4.7',rv:'340'},
+];
+
+const COLS=[
+  {l:'ملابس صيفية',sub:'200+ منتج',img:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80'},
+  {l:'عبايات راقية',sub:'كولكشن 2024',img:'https://images.unsplash.com/photo-1617296538902-887900d9b592?w=600&q=80'},
+  {l:'إكسسوارات',sub:'ماركات عالمية',img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80'},
+  {l:'أحذية نسائية',sub:'خصم 30%',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80'},
+  {l:'ملابس أطفال',sub:'أحجام متنوعة',img:'https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80'},
+];
+
+const STORES=[
+  {n:'Apple Store',cat:'إلكترونيات',cover:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&q=75',logo:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=80&q=75',r:'5.0',items:'1.2k'},
+  {n:'Nike Arabia',cat:'أحذية وملابس',cover:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=75',logo:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&q=75',r:'4.9',items:'850'},
+  {n:'Samsung KSA',cat:'إلكترونيات',cover:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=75',logo:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=80&q=75',r:'4.8',items:'640'},
+  {n:'Zara Online',cat:'أزياء عصرية',cover:'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=75',logo:'https://images.unsplash.com/photo-1445205170230-053b83016050?w=80&q=75',r:'4.7',items:'2.1k'},
+  {n:'Adidas KSA',cat:'رياضة',cover:'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&q=75',logo:'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=80&q=75',r:'4.8',items:'920'},
+];
+
+const REVS=[
+  {n:'نورة العتيبي',d:'قبل يومين',s:5,t:'تجربة ممتازة جداً! الموقع سهل والمنتجات وصلت في نفس اليوم. سأعود للتسوق بالتأكيد.',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=75',v:'مشترٍ موثّق'},
+  {n:'عبدالله القحطاني',d:'قبل أسبوع',s:5,t:'أسعار تنافسية ومتاجر موثوقة. أنصح الجميع بالتسوق من طلبات — أفضل تجربة شرائية مررت بها.',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=75',v:'مشترٍ موثّق'},
+  {n:'سارة المطيري',d:'قبل أسبوعين',s:5,t:'خدمة العملاء ردت علي بسرعة وحلت مشكلتي فوراً. المنتج بجودة عالية تفوق التوقعات.',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=75',v:'مشترٍ موثّق'},
+];
+
+/* ───────────────────────── RENDER ───────────────────────── */
+function starSVG(){return`<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`}
+
+// CATS
+CATS.forEach((c,i)=>{
+  document.getElementById('catsRow').innerHTML+=`
+  <div class="cat${i===0?' active':''}" onclick="filterCat(this,'${c.n}')">
+    <div class="cat-img"><img src="${c.img}" alt="${c.n}" loading="lazy"/></div>
+    <span>${c.n}</span>
+  </div>`;
+});
+
+// PRODUCT CARD
+function prodCard(p){
+  return`<div class="pcard">
+    <div class="pcard-img">
+      <img src="${p.img}" alt="${p.n}" loading="lazy"/>
+      ${p.b?`<span class="pbadge ${p.bt}">${p.b}</span>`:''}
+      <button class="pfav" onclick="toggleFav(this,event)" aria-label="مفضلة">
+        <svg fill="none" stroke="#e53935" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-store">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        ${p.s}
+      </div>
+      <div class="pcard-name">${p.n}</div>
+      <div class="pcard-footer">
+        <div class="pcard-price-wrap">
+          ${p.o?`<div class="pcard-old">${p.o} ر.س</div>`:''}
+          <div class="pcard-price">${p.p} ر.س</div>
+        </div>
+        <div class="pcard-rating">${starSVG()}<span>${p.r} (${p.rv})</span></div>
+      </div>
+    </div>
+    <button class="pcard-btn" onclick="addToCart(this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      أضف للعربة
+    </button>
+  </div>`;
+}
+P1.forEach(p=>document.getElementById('grid1').innerHTML+=prodCard(p));
+P2.forEach(p=>document.getElementById('grid2').innerHTML+=prodCard(p));
+
+// COLLECTIONS
+const cg=document.getElementById('colsGrid');
+COLS.forEach((c,i)=>{
+  cg.innerHTML+=`<div class="col-card" style="${i===0?'grid-row:1/3':''};${i===0?'min-height:300px':'min-height:140px'}">
+    <img src="${c.img}" alt="${c.l}" loading="lazy"/>
+    <div class="col-ov"></div>
+    <div class="col-lbl"><h4>${c.l}</h4><span>${c.sub}</span></div>
+  </div>`;
+});
+
+// STORES
+STORES.forEach(s=>{
+  document.getElementById('storesRow').innerHTML+=`<div class="store-card">
+    <div class="store-cover">
+      <img src="${s.cover}" alt="${s.n}" loading="lazy"/>
+      <div class="store-logo-wrap"><img src="${s.logo}" alt="${s.n}"/></div>
+    </div>
+    <div class="store-body">
+      <div class="store-name">${s.n}</div>
+      <div class="store-cat">${s.cat}</div>
+      <div class="store-meta">
+        <span>${starSVG().replace('viewBox','style="width:12px;height:12px;fill:#f59e0b" viewBox')} ${s.r}</span>
+        <span>📦 ${s.items} منتج</span>
+      </div>
+      <a href="#" class="store-btn">تابع المتجر</a>
+    </div>
+  </div>`;
+});
+
+// REVIEWS
+REVS.forEach(r=>{
+  let st='';for(let i=0;i<r.s;i++)st+=starSVG();
+  document.getElementById('revGrid').innerHTML+=`<div class="rev-card">
+    <div class="rev-top">
+      <div class="rev-av"><img src="${r.img}" alt="${r.n}" loading="lazy"/></div>
+      <div>
+        <div class="rev-name">${r.n}</div>
+        <div class="rev-date">${r.d}</div>
+      </div>
+    </div>
+    <div class="stars">${st}</div>
+    <div class="rev-text">${r.t}</div>
+    <div class="rev-badge">✅ ${r.v}</div>
+  </div>`;
+});
+
+/* ───────────────────────── HERO SLIDER ───────────────────────── */
+let hIdx=0;const hTotal=5;
+const track=document.getElementById('heroTrack');
+const dotsEl=document.getElementById('slDots');
+for(let i=0;i<hTotal;i++){
+  const d=document.createElement('button');
+  d.className='sdot'+(i===0?' on':'');
+  d.onclick=()=>goH(i);dotsEl.appendChild(d);
+}
+function goH(n){
+  hIdx=(n+hTotal)%hTotal;
+  track.style.transform=`translateX(${hIdx*100}%)`;
+  document.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('on',i===hIdx));
+}
+function hSlide(d){goH(hIdx+d)}
+const hTimer=setInterval(()=>hSlide(1),5500);
+
+/* ───────────────────────── COUNTDOWN ───────────────────────── */
+let secs=5*3600+23*60+47;
+setInterval(()=>{
+  secs--;if(secs<0)secs=5*3600+59*60+59;
+  const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;
+  document.getElementById('th').textContent=String(h).padStart(2,'0');
+  document.getElementById('tm').textContent=String(m).padStart(2,'0');
+  document.getElementById('ts').textContent=String(s).padStart(2,'0');
+},1000);
+
+/* ───────────────────────── CART ───────────────────────── */
+let cartN=0;
+function addToCart(btn){
+  cartN++;
+  document.getElementById('cartBadge').textContent=cartN;
+  const orig=btn.innerHTML;
+  btn.innerHTML='✅ تمت الإضافة!';
+  btn.style.background='var(--T)';
+  setTimeout(()=>{btn.innerHTML=orig;btn.style.background=''},1800);
+  toast('🛒 أُضيف للعربة بنجاح!');
+}
+function showCart(){toast(`🛒 عربتك تحتوي على ${cartN} ${cartN===1?'منتج':'منتجات'}`)}
+
+/* ───────────────────────── FAV ───────────────────────── */
+function toggleFav(btn,e){
+  e.stopPropagation();
+  const svg=btn.querySelector('svg');
+  const on=svg.getAttribute('fill')==='#e53935';
+  svg.setAttribute('fill',on?'none':'#e53935');
+  toast(on?'💔 حُذف من المفضلة':'❤️ أُضيف للمفضلة!');
+}
+
+/* ───────────────────────── CATEGORY FILTER ───────────────────────── */
+function filterCat(el,name){
+  document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  toast(`🔍 عرض تصنيف: ${name}`);
+}
+
+/* ───────────────────────── NEWSLETTER ───────────────────────── */
+function subscribeNL(btn){
+  const input=btn.previousElementSibling;
+  if(!input.value){input.focus();return;}
+  btn.textContent='✅ تم الاشتراك!';btn.style.background='var(--T)';
+  input.value='';
+  setTimeout(()=>{btn.textContent='اشترك الآن';btn.style.background=''},3000);
+}
+
+/* ───────────────────────── TOAST ───────────────────────── */
+let toastTm;
+function toast(msg){
+  const el=document.getElementById('toastEl');
+  el.textContent=msg;
+  el.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(0);background:#111;color:#fff;padding:13px 26px;border-radius:30px;font-size:14px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:1000;display:flex;align-items:center;gap:9px;white-space:nowrap;font-family:Cairo,sans-serif;opacity:1;transition:opacity .4s;';
+  clearTimeout(toastTm);
+  toastTm=setTimeout(()=>el.style.opacity='0',2400);
+}
+
+/* ───────────────────────── MOBILE MENU ───────────────────────── */
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open')}
+function closeMob(e){if(e.target===document.getElementById('mobMenu'))toggleMenu()}
+
+/* ───────────────────────── SCROLL TOP ───────────────────────── */
+window.addEventListener('scroll',()=>{
+  const st=document.getElementById('scrollTop');
+  st.classList.toggle('show',window.scrollY>400);
+});
+document.getElementById('scrollTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>
